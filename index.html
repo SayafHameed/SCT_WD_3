@@ -1,0 +1,148 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Advanced Quiz App</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  
+</head>
+<body>
+  <main class="container">
+    <header class="hdr">
+      <h1>🎯 Advanced Quiz App</h1>
+      <span class="pill">Local (no backend)</span>
+    </header>
+
+    <!-- AUTH -->
+    <section id="auth" class="card stack">
+      <h2>Login / Register</h2>
+      <div class="row">
+        <input id="username" placeholder="Username" />
+        <div class="right">
+          <input id="password" type="password" placeholder="Password" />
+          <button class="btn-ghost" id="togglePass"  style="flex:1" title="Show/Hide Password">👁️</button>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="loginBtn">Login / Register</button>
+      </div>
+    </section>
+
+    <!-- MENU -->
+    <section id="menu" class="card stack hidden">
+      <div class="hdr">
+        <h2>Welcome, <span id="userDisplay"></span></h2>
+        <div class="actions">
+          <button class="btn-ghost" id="logoutBtn">Logout</button>
+          <button class="btn-ghost" id="clearAllBtn">Clear All Data</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="stack">
+          <label class="muted">Subject</label>
+          <select id="subject">
+            <option value="9">General Knowledge</option>
+            <option value="18">Computer Science</option>
+            <option value="17">Science & Nature</option>
+            <option value="19">Mathematics</option>
+            <option value="21">Sports</option>
+            <option value="23">History</option>
+            <option value="22">Geography</option>
+            <option value="20">Mythology</option>
+            <option value="11">Film</option>
+            <option value="12">Music</option>
+          </select>
+        </div>
+        <div class="stack">
+          <label class="muted">Question Type</label>
+          <select id="qtype">
+            <option value="single">Single Choice</option>
+            <option value="boolean">True / False</option>
+            <option value="multiple">Multiple Answers</option>
+            <option value="text">Fill in the Blank</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div class="stack">
+          <label class="muted">Number of Questions</label>
+          <input id="numQuestions" type="number" min="1" max="50" value="15" />
+        </div>
+        <div class="stack">
+          <label class="muted">Difficulty</label>
+          <select id="difficulty">
+            <option value="">Any</option>
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="startBtn">Start Quiz</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <h2>Your Quiz History</h2>
+      <div id="history" class="list"></div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz" class="card stack hidden">
+      <div class="hdr">
+        <div class="right">
+          <span class="pill" id="meta"></span>
+          <span class="pill" id="qpos"></span>
+        </div>
+        <div class="right">
+          <div class="timer">⏱ <span id="time">10:00</span></div>
+          <button class="btn-danger" id="endBtn" title="End quiz now">End Quiz</button>
+        </div>
+      </div>
+
+      <div class="bar"><span id="prog"></span></div>
+
+      <h2 id="questionText"></h2>
+      <div id="options" class="options"></div>
+      <input id="textAnswer" class="hidden" placeholder="Type your answer…" />
+
+      <div id="controls" class="actions"></div>
+    </section>
+
+    <!-- RESULT -->
+    <section id="result" class="card stack hidden">
+      <div class="center">
+        <h2>✅ Quiz Submitted</h2>
+        <p class="muted" id="resultMeta"></p>
+      </div>
+      <div class="grid-3">
+        <div class="item center"><div class="muted">Score</div><div id="resScore" style="font-size:24px;font-weight:800"></div></div>
+        <div class="item center"><div class="muted">Time Taken</div><div id="resTime" style="font-size:24px;font-weight:800"></div></div>
+        <div class="item center"><div class="muted">Date</div><div id="resDate" style="font-size:18px;font-weight:700"></div></div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="newQuizBtn">Start New Quiz</button>
+        <button class="btn-ghost" id="reviewBtn">Review Quiz</button>
+        <button class="btn-ghost" id="viewHistoryBtn">View History</button>
+      </div>
+    </section>
+
+    <!-- REVIEW -->
+    <section id="review" class="card stack hidden">
+      <h2>Quiz Review</h2>
+      <div id="reviewList" class="list"></div>
+      <div class="actions">
+        <button class="btn" id="closeReviewBtn">Close Review</button>
+      </div>
+    </section>
+
+  </main>
+
+<script src="script.js"></script>
+</body>
+</html>
+
